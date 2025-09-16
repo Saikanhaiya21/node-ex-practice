@@ -1,21 +1,15 @@
+const path = require('path');
 const express = require('express');
 const hostRouter = express.Router();
+const rootDir = require('../utils/pathUtils');
+
 
 hostRouter.get("/add-home", (req,res,next) => {
-  res.send(`
-    <h1>Register your home here:</h1>
-    <form action="/host/add-home" method="POST">
-      <input type="text" name="houseName" placeholder="Enter the name of your house" />
-      <input type="submit" />
-    </form>
-  `);
+  res.sendFile(path.join(rootDir, 'views', 'addHome.html'));
 });
 
 hostRouter.post("/add-home", (req,res,next) => {
-  res.send(`
-    <h1>Home Registered Successfully</h1>
-    <a href="/">Go to Home</a>
-  `);
+  res.sendFile(path.join(rootDir, 'views', 'homeAdded.html'));
 });
 
 module.exports = hostRouter;

@@ -1,11 +1,11 @@
+const path = require('path');
 const express = require("express");
 const userRouter = express.Router();
+const rootDir = require('../utils/pathUtils');
 
 userRouter.get("/", (req, res, next) => {
-  res.send(`
-    <p>Welcome here....</p>
-    <a href="/host/add-home">Add Home</a>
-  `);
+  // if not use rootDir => res.sendFile(path.join(__dirname, '../', 'views', 'home.html'));
+  res.sendFile(path.join(rootDir, 'views', 'home.html'));
 })
 
 module.exports = userRouter;
